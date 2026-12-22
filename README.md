@@ -14,6 +14,8 @@ outputs.
 
 Python 3.10 or later, with numpy, pandas and matplotlib (and tomli on Python 3.10):
 
+    git clone https://github.com/coin-or-tools/coinbench.git
+    cd coinbench
     pip install -e .            # or: pip install -e '.[test]' to run the tests with pytest
 
 This installs the `coinbench` command.
