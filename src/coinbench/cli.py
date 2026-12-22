@@ -1,12 +1,14 @@
 """The coinbench command.
 
   coinbench run CONFIG [--dry-run] [--limit N] [--jobs N] [--rerun-failed]
+  coinbench convert CONFIG.py [-o FILE.toml | -o -] [--force]
   coinbench parse RUNS... [--csv FILE]
   coinbench check RUNS...
   coinbench compare RUNS...
   coinbench diff BASE NEW [--all]
   coinbench profile RUNS... --out FILE [--name LABEL=TEXT] [--short LABEL=TEXT] [--note TEXT]
 
+CONFIG is a TOML or Python file (see config.py); convert writes the TOML version of a Python one.
 RUNS are LABEL=DIR (DIR is .../version/scenario/testset, or a directory above it), a directory
 (labelled by its path), or labels from a registry: a Python file that defines
 RUNS = {label: directory or [candidate directories]} (--registry, or $COINBENCH_REGISTRY).
@@ -80,6 +82,26 @@ def cmdRun(a):
     backends.run(cfg, js, a.jobs)
 
 
+def cmdConvert(a):
+    from . import convert
+    if not a.config.endswith('.py'):
+        raise SystemExit('convert takes a Python configuration (a .py file)')
+    out = a.output or os.path.splitext(a.config)[0] + '.toml'
+    if out != '-' and os.path.exists(out) and not a.force:
+        raise SystemExit('%s exists; use --force to replace it' % out)
+    text, dropped = convert.convert(a.config, None if out == '-' else os.path.abspath(out))
+    if out == '-':
+        sys.stdout.write(text)
+    else:
+        with open(out, 'w') as f:
+            f.write(text)
+        print('wrote %s' % out)
+    if dropped:
+        print('%s: comments not carried over, on line%s %s' % (
+            a.config, 's' if len(dropped) > 1 else '', ', '.join(map(str, dropped))),
+            file=sys.stderr)
+
+
 def cmdParse(a):
     import pandas as pd
     df = loadRuns(a)
@@ -142,13 +164,20 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='command', required=True)
 
     p = sub.add_parser('run', help='run or submit the jobs of an experiment')
-    p.add_argument('config', help='the experiment configuration (a Python file)')
+    p.add_argument('config', help='the experiment configuration (a .toml or .py file)')
     p.add_argument('--dry-run', action='store_true', help='list the jobs, run nothing')
     p.add_argument('--limit', type=int, default=None, help='run only the first N jobs')
     p.add_argument('--jobs', type=int, default=1, help='local runs: run N jobs at a time')
     p.add_argument('--rerun-failed', action='store_true',
                    help='also rerun runs whose output shows a failure (crash, memory, ...)')
     p.set_defaults(func=cmdRun)
+
+    p = sub.add_parser('convert', help='write the TOML version of a Python configuration')
+    p.add_argument('config', help='the Python configuration')
+    p.add_argument('-o', '--output', default=None,
+                   help='the TOML file (default: CONFIG with .toml; - for standard output)')
+    p.add_argument('--force', action='store_true', help='replace the TOML file if it exists')
+    p.set_defaults(func=cmdConvert)
 
     def common(p, runs=True):
         if runs:

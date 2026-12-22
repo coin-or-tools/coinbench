@@ -12,7 +12,7 @@ outputs.
 
 ## Install
 
-Python 3.10 or later, with numpy, pandas and matplotlib:
+Python 3.10 or later, with numpy, pandas and matplotlib (and tomli on Python 3.10):
 
     pip install -e .            # or: pip install -e '.[test]' to run the tests with pytest
 
@@ -20,64 +20,106 @@ This installs the `coinbench` command.
 
 ## Running an experiment
 
-An experiment is a Python file. For example, two MibS builds on two test sets:
+An experiment is a TOML file. For example, two MibS builds on two test sets:
 
-```python
-import os
-outputDir = os.path.expanduser('~/Projects/MibS/output-dec21')
-testSets = {'iblpDen': '/home/user/DataSets/MIBLPLib/iblpDen',
-            'interdDen': '/home/user/DataSets/MIBLPLib/interdDen'}
-versions = {
-    'stable-1.3': {'solver': 'mibs', 'exe': '/opt/mibs-1.3/bin/mibs'},
-    'idirs': {'solver': 'mibs', 'exe': '/opt/mibs-idirs/bin/mibs',
-              'env': {'LD_LIBRARY_PATH': '/opt/mibs-idirs/lib:/opt/coin/lib'}},
-}
-scenarios = {
-    'default': {},
-    'IDIC-LS': {'MibS_turnOffDefaultCuts': 1, 'MibS_useImprovingDirectionIC': 1,
-                'MibS_improvingDirectionType': 1},
-}
-commonParams = {'mibs': {'Alps_timeLimit': 3600}}
-scheduler = 'slurm'
+```toml
+outputDir = "~/Projects/MibS/output-dec21"
+scheduler = "slurm"
+
+[testSets]
+iblpDen = "~/DataSets/MIBLPLib/iblpDen"
+interdDen = "~/DataSets/MIBLPLib/interdDen"
+
+[versions."stable-1.3"]
+solver = "mibs"
+exe = "/opt/mibs-1.3/bin/mibs"
+
+[versions.idirs]
+solver = "mibs"
+exe = "/opt/mibs-idirs/bin/mibs"
+env = { LD_LIBRARY_PATH = "/opt/mibs-idirs/lib:/opt/coin/lib" }
+
+[scenarios.default]
+
+[scenarios.IDIC-LS]
+MibS_turnOffDefaultCuts = 1
+MibS_useImprovingDirectionIC = 1
+MibS_improvingDirectionType = 1
+
+[commonParams.mibs]
+Alps_timeLimit = 3600
 ```
 
-    coinbench run experiment.py --dry-run     # list the jobs
-    coinbench run experiment.py               # submit them (or run them, if scheduler is 'local')
-    coinbench run experiment.py --jobs 8      # local: 8 at a time
+    coinbench run experiment.toml --dry-run     # list the jobs
+    coinbench run experiment.toml               # submit them (or run them, if scheduler is "local")
+    coinbench run experiment.toml --jobs 8      # local: 8 at a time
 
 Results go to `outputDir/version/scenario/testset/instance.out` (and `.err`). Runs that already
 have output are skipped, so running the same experiment again runs only what is missing;
 `--rerun-failed` also reruns crashed, killed and out-of-memory runs.
 
-The full list of settings is in [config.py](src/coinbench/config.py). The main ones:
+The full list of settings is in [config.py](src/coinbench/config.py), and there are more
+examples in [examples](examples). The main settings:
 
 | Setting | Meaning |
 |---|---|
 | `outputDir` | output root |
 | `testSets` | test set name → directory (or list of directories) of `.mps`, `.mps.gz`, `.lp` files |
 | `instanceLists` | test set name → file listing the instances to run |
-| `versions` | label → `{'solver', 'exe', 'env', 'scenarios'}` |
-| `scenarios` | name → `{solver: {param: value}}`, or `{param: value}` for every solver |
-| `commonParams` | parameters added to every scenario |
+| `versions` | label → `solver`, `exe`, and optionally `env` and the `scenarios` to run it in |
+| `scenarios` | name → parameters, for every solver or per solver (`[scenarios.nocuts.cbc]`) |
+| `commonParams` | parameters added to every scenario, for every solver or per solver |
 | `interleave` | run the versions of an instance one after another, so they run under the same load (default) |
-| `scheduler` | `'local'`, `'slurm'` or `'pbs'` |
+| `scheduler` | `"local"`, `"slurm"` or `"pbs"` |
 | `sbatchOptions`, `qsubOptions` | extra scheduler options |
 | `wallLimit` | local runs: kill a run after this many seconds |
 
+In a TOML configuration:
+
+- relative paths are relative to the configuration file's directory, and a leading `~` is the
+  home directory;
+- a label with a dot in it must be quoted, as in `[versions."stable-1.3"]`; unquoted, the dot
+  splits it into nested tables, which coinbench reports as an error;
+- a setting coinbench does not know is an error, with a suggestion for a misspelled one.
+
 Parameters are written as the solver takes them:
 
-- **Cbc:** on the command line, with their leading `-` (`'-sec': 3600`; `'-solve': ''` is a
-  flag, and is always moved to the end).
-- **SYMPHONY:** in a parameter file passed with `-f` (`'time_limit': 3600`).
-- **MibS:** in a parameter file passed with `-param` (`'Alps_timeLimit': 3600`,
-  `'MibS_useImprovingDirectionIC': 1`). The instance's `.aux` file is passed automatically.
+- **Cbc:** on the command line, with their leading `-` (`-sec = 3600`; `-solve = ""` is a flag,
+  and is always moved to the end).
+- **SYMPHONY:** in a parameter file passed with `-f` (`time_limit = 3600`).
+- **MibS:** in a parameter file passed with `-param` (`Alps_timeLimit = 3600`,
+  `MibS_useImprovingDirectionIC = 1`). The instance's `.aux` file is passed automatically.
+
+Values are strings or numbers. Write a switch as `1` or `0`, since `true` and `false` mean
+nothing to the solvers; coinbench rejects them as parameter values.
 
 Each version and scenario gets one parameter file, `outputDir/version/scenario/params.txt`.
 coinbench refuses to change a parameter file that already exists, so a scenario's outputs always
 come from the parameters in its file.
 
+### Python configurations
+
+A configuration can also be a Python file that sets the same names (`outputDir = ...`,
+`versions = {...}`). coinbench runs it and reads them. Use one when a configuration computes its
+settings: a helper function that builds each version, a loop over parameter values, or a shared
+base configuration it imports from its own directory. [examples/mibs.py](examples/mibs.py) is
+the TOML example above with a helper. Relative paths in a Python configuration are relative to
+the current directory.
+
 Configurations of the SYMPHONY harness work unchanged. Those of the Cbc harness need one more
 line, `solver = 'cbc'`.
+
+`coinbench convert` writes the TOML version of a Python configuration:
+
+    coinbench convert experiments-dec15a.py         # writes experiments-dec15a.toml
+    coinbench convert experiments-dec15a.py -o -    # prints it
+
+The TOML file holds the values the Python file computes, with every version written out in
+full. Paths in the TOML file's directory become relative to it, and other paths in the home
+directory start with `~`. The comments at the top of the Python file are kept, and so are the
+comment lines directly above a setting; coinbench lists the line numbers of any other comments.
+It reads the TOML file back before writing it, and writes nothing unless it gives the same
+configuration as the Python file.
 
 ### What each output records
 
@@ -161,3 +203,6 @@ Subclass `coinbench.solvers.base.Solver` and add it to `SOLVERS` in
   parsed. Node counts and times are summed over the searches.
 - The PBS backend has not been tried on a cluster.
 - The MibS scripts' LaTeX tables and baseline profiles (`performance_plots.py`) are not ported.
+- TOML configurations have no way to include a shared base configuration or to define a
+  value once and reuse it (for example a build prefix); for now that needs a Python
+  configuration.

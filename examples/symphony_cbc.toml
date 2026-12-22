@@ -1,0 +1,38 @@
+# SYMPHONY and Cbc on MIPLIB 2017 under SLURM, interleaved so both run under the same load.
+#   coinbench run examples/symphony_cbc.toml --dry-run
+
+outputDir = "~/Projects/SYMPHONY/output-example"
+scheduler = "slurm"
+testname = "sym-cbc"
+sbatchOptions = ["--time=01:15:00", "--mem=11G"]
+
+[testSets]
+MIPLIB2017 = "~/DataSets/miplib2017"
+
+# [instanceLists]
+# MIPLIB2017 = "benchmark.txt"        # relative to this file's directory
+
+[versions.symphony-master]
+solver = "symphony"
+exe = "~/Projects/symphony-master/bin/symphony"
+
+[versions.cbc-master]
+solver = "cbc"
+exe = "~/Projects/cbc-master/bin/cbc"
+
+[scenarios.default]
+
+[scenarios.nocuts]
+symphony = { generate_cgl_cuts = 0 }
+cbc = { -cuts = "off" }
+
+# SYMPHONY: time_limit is wall-clock time from the start of the solve; max_active_nodes 1 runs
+# one thread. Cbc: -solve is moved to the end automatically.
+[commonParams.symphony]
+time_limit = 3600
+max_active_nodes = 1
+
+[commonParams.cbc]
+-timeMode = "elapsed"
+-sec = 3600
+-solve = ""

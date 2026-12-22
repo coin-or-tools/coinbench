@@ -1,0 +1,38 @@
+# MibS: stable/1.3 against the improving-directions branch on two MIBLPLib test sets.
+# mibs.py is the same experiment as a Python configuration.
+#   coinbench run examples/mibs.toml --dry-run
+
+outputDir = "~/Projects/MibS/output-example"
+scheduler = "local"
+
+[testSets]
+iblpDen = "~/DataSets/MIBLPLib/iblpDen"
+interdDen = "~/DataSets/MIBLPLib/interdDen"
+
+# Each build runs against its own MibS library and the COIN-OR libraries in /opt/coin-stable.
+# A label with a dot in it must be quoted.
+[versions."stable-1.3"]
+solver = "mibs"
+exe = "/opt/mibs-1.3/bin/mibs"
+env = { LD_LIBRARY_PATH = "/opt/mibs-1.3/lib:/opt/coin-stable/lib" }
+scenarios = ["default"]
+
+[versions.idirs]
+solver = "mibs"
+exe = "/opt/mibs-idirs/bin/mibs"
+env = { LD_LIBRARY_PATH = "/opt/mibs-idirs/lib:/opt/coin-stable/lib" }
+
+[scenarios.default]
+
+[scenarios.IDIC-LS]
+MibS_turnOffDefaultCuts = 1
+MibS_useImprovingDirectionIC = 1
+MibS_improvingDirectionType = 1
+
+[scenarios.IDIC-oracle]
+MibS_turnOffDefaultCuts = 1
+MibS_useImprovingDirectionIC = 1
+MibS_useImprovingDirectionOracle = 1
+
+[commonParams.mibs]
+Alps_timeLimit = 3600

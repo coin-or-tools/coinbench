@@ -10,7 +10,7 @@ readme = "README.md"
 license = {text = "EPL-2.0"}
 authors = [{name = "Ted Ralphs"}]
 requires-python = ">=3.10"
-dependencies = ["numpy", "pandas", "matplotlib"]
+dependencies = ["numpy", "pandas", "matplotlib", "tomli>=1.1; python_version < \"3.11\""]
 
 [project.optional-dependencies]
 test = ["pytest"]

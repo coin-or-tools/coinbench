@@ -1,4 +1,6 @@
 # MibS: stable/1.3 against the improving-directions branch on two MIBLPLib test sets.
+# The same experiment as mibs.toml, as a Python configuration: a helper function builds each
+# version. A Python configuration is for one that computes its settings like this.
 #   coinbench run examples/mibs.py --dry-run
 import os
 
