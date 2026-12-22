@@ -1,0 +1,152 @@
+harness: env LD_LIBRARY_PATH=/opt/build/idirs-dist/lib:/opt/build/coin-stable/dist/lib
+harness: host laptop job none start 2026-12-21 20:01:53
+harness: exe /opt/build/idirs-dist/bin/mibs sha256 5e04d1c35cb43fce
+harness: lib /opt/build/idirs-dist/lib/libMibs.so.0 sha256 6983784b8e7cf90d
+harness: lib /opt/build/coin-stable/dist/lib/libAlps.so.0 sha256 9efef6a8ea30f632
+harness: lib /opt/build/coin-stable/dist/lib/libOsiClp.so.0 sha256 0c562fdc0aaedeb2
+harness: lib /opt/build/coin-stable/dist/lib/libClp.so.0 sha256 539423fe96bb5c9d
+harness: lib /opt/build/coin-stable/dist/lib/libCoinUtils.so.0 sha256 a1f77170a9011b5a
+harness: lib /opt/build/coin-stable/dist/lib/libOsiCbc.so.0 sha256 05a2a3d43bbde58c
+harness: lib /opt/build/coin-stable/dist/lib/libOsiSym.so.0 sha256 ecfe86dc50704686
+harness: lib /opt/build/coin-stable/dist/lib/libSym.so.0 sha256 c011e1d64dd6989d
+harness: lib /opt/build/coin-stable/dist/lib/libBlis.so.0 sha256 56ee797f1c6f4720
+harness: lib /opt/build/coin-stable/dist/lib/libBcps.so.0 sha256 720fbb4d76d3d0d4
+harness: lib /opt/build/coin-stable/dist/lib/libCgl.so.0 sha256 b5e2ecaed8922232
+harness: lib /opt/build/coin-stable/dist/lib/libOsi.so.0 sha256 18a48bb94e172069
+harness: lib /opt/build/coin-stable/dist/lib/libCbc.so.0 sha256 41f55fcf71127dc9
+harness: args -param /opt/build/cb/e2e/output/idirs/default/params.txt -Alps_instance /home/user/DataSets/MIBLPLib/iblpDen/miblp_20_15_50_0110_10_1.mps -MibS_auxiliaryInfoFile /home/user/DataSets/MIBLPLib/iblpDen/miblp_20_15_50_0110_10_1.aux
+harness: param Alps_timeLimit 20
+harness: corelimit unlimited pattern |/wsl-capture-crash %t %E %p %s
+
+========================================================
+========================================================
+Welcome to MibS (Mixed Integer Bilevel Solver)
+Copyright (C) 2007-2023 Lehigh University, Scott DeNegre, Ted Ralphs
+and Sahar Tahernejad.
+All Rights Reserved.
+This software is licensed under the Eclipse Public License. Please see
+accompanying file for terms.
+Version: 1.2
+Build Date: Dec 21 2026
+==  Alps Version: 1.5
+==  Bcps Version: 0.94
+==  Blis Version: 0.94
+========================================================
+========================================================
+
+Alps0030I Data file: /home/user/DataSets/MIBLPLib/iblpDen/miblp_20_15_50_0110_10_1.mps
+Coin0001I At line 1 NAME          BLANK
+Coin0001I At line 2 ROWS
+Coin0001I At line 24 COLUMNS
+Coin0001I At line 148 RHS
+Coin0001I At line 159 BOUNDS
+Coin0001I At line 175 ENDATA
+Coin0002I Problem BLANK has 20 rows, 15 columns and 223 elements
+Auxiliary file: /home/user/DataSets/MIBLPLib/iblpDen/miblp_20_15_50_0110_10_1.aux
+Number of LL Variables:   10
+
+Generic MILP cuts will be generated.
+Improving direction type not set. Turning Opt Solution on.
+=======================================
+Problem structure            
+=======================================
+
+Number of UL Variables (total): 5
+Number of UL Variables (integer): 5
+Number of LL Variables (total): 10
+Number of LL Variables (integer): 10
+Number of UL Rows: 0
+Number of LL Rows: 20
+This instance is a pure integer problem.
+Coefficient matrix of upper level variables in lower level problem is non-positive.
+Coefficient matrix of lower level variables in upper level problem is non-positive.
+All rows at the lower level have non-positive coefficients
+Degree of objective alignment: 0.46838
+
+=======================================
+Parameter Settings                     
+=======================================
+
+Branching strategy is to branch only on variable with fractional values.
+Generic MILP cuts will be generated.
+Improving solution intersection cut generator (Type I) is on.
+ISICs will be used to separate solutions with integer linking variables.
+Improving direction intersection cut generator is on.
+IDICs will be used to separate all solutions.
+Improving direction Opt Solution is on.
+Second level problem will be solved when linking variables are integer.
+Upper bounding problem will be solved when linking variables are fixed.
+Linking solution pool will be used.
+Improving direction pool will not be used.
+
+Blis0043I Objective coefficients are multiples of 1
+Alps0250I Starting search ...
+
+Nodes Done   Upper Bound   Lower Bound      Gap   Time Nodes Left
+         0                    -414.514               0          1
+         2          -376       -413.18    8.98%      0          3
+         2          -388      -412.715    5.97%      0          3
+
+Alps0208I Search completed.
+Alps0260I Best solution found had quality -388
+Alps0265I Number of nodes fully processed:          42
+Alps0266I Number of nodes partially processed:      1
+Alps0267I Number of nodes branched:                 21
+Alps0268I Number of nodes pruned before processing: 0
+Alps0270I Number of nodes left:                     0
+Alps0272I Tree depth: 8
+Alps0274I Search CPU time: 0.17 seconds
+Alps0278I Search wall-clock time: 0.20 seconds
+Blis0040I Checking feasibility took 0.1115 seconds
+Blis0053I Called MIBS cut generator 28 times, generated 20 cuts, CPU time 0.0613 seconds, current strategy 3
+Blis0053I Called Clique cut generator 1 times, generated 0 cuts, CPU time 0.0000 seconds, current strategy 1
+Blis0053I Called Flow Cover cut generator 22 times, generated 0 cuts, CPU time 0.0015 seconds, current strategy 0
+Blis0053I Called Knapsack cut generator 1 times, generated 0 cuts, CPU time 0.0000 seconds, current strategy 1
+Blis0053I Called Gomory cut generator 1 times, generated 4 cuts, CPU time 0.0001 seconds, current strategy 1
+Blis0058I Relative optimality gap is 0.00%
+============================================
+Optimal solution:
+Cost = -388
+First stage (upper level) variable values:
+C0000000 = 2
+C0000003 = 4
+Second stage (lower level) variable values:
+C0000007 = 4
+C0000010 = 1
+Number of problems (VF) solved = 10
+Number of problems (UB) solved = 0
+Time for solving problem (VF) = 0.110344
+Time for solving problem (UB) = 0
+Number of Hypercube Intersection Cuts Generated: 0
+Number of IDICs Generated:
+   Full Int IDIC:                0
+   Linking Int IDIC:             5
+   Second-level Int IDIC:        0
+   Fractional IDIC:              4
+Number of IDIC Generation Failures:
+   Full Int IDIC (Fail):         0
+   Linking Int IDIC (Fail):      12
+   Second-level Int IDIC (Fail): 0
+   Fractional IDIC (Fail):       7
+Number of ISICs Generated:
+   Full Int ISIC:                0
+   Linking Int ISIC:             11
+   Second-level Int ISIC:        0
+   Fractional ISIC:              0
+Number of ISIC Generation Failures:
+   Full Int ISIC (Fail):         0
+   Linking Int ISIC (Fail):      6
+   Second-level Int ISIC (Fail): 0
+   Fractional ISIC (Fail):       0
+============================================
+================================================
+Improving direction integer calls 0 successful out of 0
+Improving direction fractional calls 9 successful out of 28
+Improving direction Local Search 0 successful out of 0
+Improving direction MILP 9 successful out of 28
+Local Search CPU time spent: 0
+MILP CPU time spent: 0.0737956
+Interesection found 9 times out of 9
+================================================
+
+harness: exit 0 elapsed 0.23

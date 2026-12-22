@@ -1,0 +1,79 @@
+
+========================================================
+========================================================
+Welcome to MibS (Mixed Integer Bilevel Solver)
+Copyright (C) 2007-2023 Lehigh University, Scott DeNegre, Ted Ralphs
+and Sahar Tahernejad.
+All Rights Reserved.
+This software is licensed under the Eclipse Public License. Please see
+accompanying file for terms.
+Version: devel
+Build Date: Dec 19 2026
+==  Alps Version: 1.6.1
+==  Bcps Version: 0.95
+==  Blis Version: 0.95
+========================================================
+========================================================
+
+Alps0030I Data file: /home/user/DataSets/MIBLPLib/interdDen/K5020W01.KNP.mps
+Auxiliary file: /home/user/DataSets/MIBLPLib/interdDen/K5020W01.KNP.aux
+Number of LL Variables:   20
+
+=======================================
+Problem structure            
+=======================================
+
+Number of UL Variables (total): 20
+Number of UL Variables (integer): 20
+Number of LL Variables (total): 20
+Number of LL Variables (integer): 20
+Number of UL Rows: 1
+Number of LL Rows: 21
+This instance is an interdiction problem.
+This instance is a pure integer problem.
+All upper level variables are binary.
+All lower level variables are binary.
+Coefficient matrix of lower level variables in upper level problem is non-negative.
+Coefficient matrix of upper level variables in lower level problem is non-negative.
+Coefficient matrix of upper level variables in upper level problem is non-negative.
+Coefficient matrix of lower level variables in upper level problem is non-positive.
+Coefficient matrix of upper level variables in lower level problem is non-positive.
+Coefficient matrix of lower level variables in upper level problem is non-positive.
+All rows at the upper level have non-positive coefficients
+All rows at the lower level have non-positive coefficients
+Degree of objective alignment: -1
+
+=======================================
+Parameter Settings                     
+=======================================
+
+Branching strategy is to prioritize branching on linking variables.
+Generic MILP cuts will not be generated.
+Benders binary cut generator is on.
+Benders interdiction cut generator (just one cut) is on.
+Improving solution intersection cut generator (Type I) is on.
+ISICs will be used to separate solutions with integer linking variables.
+Second level problem will be solved when linking variables are integer.
+Upper bounding problem will be solved when linking variables are fixed.
+Linking solution pool will be used.
+
+Blis0043I Objective coefficients are multiples of 1
+Alps0250I Starting search ...
+
+Nodes Done   Upper Bound   Lower Bound      Gap   Time Nodes Left
+         0          9015       340.265 2541.93%      0          1
+        13          2495           490  408.35%      0         12
+       100          2495           844  195.38%      0         59
+       100          2495           844  195.38%      0         59
+       198          2379          1019  133.33%      0        121
+       200          2379          1019  133.33%      0        123
+       300          2379       1148.84  106.99%      1        159
+       300          2379       1148.84  106.99%      1        159
+    ...
+       800          2379       1356.25   75.35%      4        397
+       900          2379          1395   70.49%      5        427
+       900          2379          1395   70.49%      5        427
+      1000          2379       1435.02   65.74%      6        453
+ERROR:An invalid intersection cut is generated (length = 0)
+ from function intersectionCuts
+ from class MibSCutGenerator

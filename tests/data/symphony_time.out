@@ -1,0 +1,132 @@
+harness: host node01 job 15167 start 2026-11-15 22:46:40
+harness: exe /home/user/Projects/symphony-master-nov15/bin/symphony sha256 50edb371912513af
+harness: lib /home/user/Projects/symphony-master-nov15/lib/libSym.so.0 sha256 ae1bf3f6c2c502db
+harness: lib /home/user/Projects/cbc-master-nov12/lib/libCgl.so.0 sha256 15b5f4e7addfee66
+harness: lib /home/user/Projects/cbc-master-nov12/lib/libOsiClp.so.0 sha256 55abc675afdbbbeb
+harness: lib /home/user/Projects/cbc-master-nov12/lib/libClp.so.0 sha256 f51375472dc741c2
+harness: lib /home/user/Projects/cbc-master-nov12/lib/libOsi.so.0 sha256 ec90bb61ecee02bf
+harness: lib /home/user/Projects/cbc-master-nov12/lib/libCoinUtils.so.0 sha256 ac075806b0ce952e
+harness: args -F /home/user/DataSets/miplib2017/supportcase19.mps.gz -f /home/user/Projects/SYMPHONY/output-nov15/symphony-nov15/default/params.txt
+harness: param time_limit 3600
+harness: param max_active_nodes 1
+============= Other Parameter Settings =============
+
+time_limit 3600
+max_active_nodes 1
+
+====================================================
+
+
+==  Welcome to the SYMPHONY MILP Solver 
+==  Copyright 2000-2022 Ted Ralphs and others 
+==  All Rights Reserved. 
+==  Distributed under the Eclipse Public License 1.0 
+==  Version: devel 
+==  Build Date: Nov 15 2026 
+
+Reading input file...
+
+
+Starting Preprocessing...
+Preprocessing finished...
+ 	 constraints removed: 1
+	 variables fixed: 1
+Problem has 
+	 10712 constraints 
+	 1429097 variables 
+	 4287091 nonzero coefficients
+
+Total Presolve Time: 731.249993...
+
+Solving...
+
+
+****************************************************
+* Time Limit Reached                               *
+* Now displaying stats and best solution found...  *
+****************************************************
+
+======================= CP Timing ===========================
+  Cut Pool                  0.000
+====================== LP/CG Timing =========================
+  LP Solution Time          2868.384
+  LP Setup Time             0.132
+  Variable Fixing           0.000
+  Pricing                   0.000
+  Strong Branching          0.000
+  Separation                0.000
+  Primal Heuristics         0.000
+  Communication             0.000
+=================== Parallel Overhead ======================
+  Communication         0.000
+  Ramp Up Time (TM)     731.520
+  Ramp Down Time        0.000
+  Total User Time              2870.167
+  Total Wallclock Time         3600.032
+
+====================== Statistics =========================
+Number of created nodes :       1
+Number of analyzed nodes:       1
+Depth of tree:                  0
+Size of the tree:               1
+Number of solutions found:      0
+Number of solutions in pool:    0
+Number of Chains:               1
+Number of Diving Halts:         0
+Number of cuts in cut pool:     0
+Lower Bound in Root:            10636787.677
+
+======================= LP Solver =========================
+Number of times LP solver called:                 1
+Number of calls from feasibility pump:            0
+Number of calls from strong branching:            0
+Number of solutions found by LP solve:            0
+Number of bounds changed by strong branching:     0
+Number of nodes pruned by strong branching:       0
+Number of bounds changed by branching presolver:  0
+Number of nodes pruned by branching presolver:    0
+
+==================== Primal Heuristics ====================
+                             Time      #Called   #Solutions
+Rounding I                   0.00                           
+Rounding II                  0.00                           
+Diving                       0.00 
+Feasibility Pump             0.00 
+Local Search                 0.00 
+Restricted Search            0.00 
+Rins Search                  0.00 
+Local Branching              0.00 
+
+=========================== Cuts ==========================
+Accepted:                         0
+Added to LPs:                     0
+Deleted from LPs:                 0
+Removed because of bad coeffs:    0
+Removed because of duplicacy:     0
+Insufficiently violated:          0
+In root:                          0
+
+Time in cut generation:              0.00
+Time in checking quality and adding: 0.00
+
+                   Time     #Called     In Root       Total
+Gomory             0.00 
+Knapsack           0.00 
+Clique             0.00 
+Probing            0.00 
+Flowcover          0.00 
+Twomir             0.00 
+Oddhole            0.00 
+Mir                0.00 
+Rounding           0.00 
+LandP-I            0.00 
+LandP-II           0.00 
+Redsplit           0.00 
+
+===========================================================
+Current Lower Bound:         10636787.6773761231
+
+No Solution Found
+
+
+harness: exit 0 elapsed 3601.83

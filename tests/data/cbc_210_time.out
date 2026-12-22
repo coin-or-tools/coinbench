@@ -1,0 +1,56 @@
+Welcome to the CBC MILP Solver 
+Version: 2.10 
+Build Date: Oct 30 2026 
+
+command line - /home/user/Projects/cbc-2.10/bin/cbc /home/user/DataSets/miplib2017/buildingenergy.mps.gz -timeMode elapsed -sec 3600 -solve (default strategy 1)
+At line 1 NAME          buildingenergy
+At line 2 ROWS
+At line 277598 COLUMNS
+At line 1135310 RHS
+At line 1144072 RANGES
+At line 1144073 BOUNDS
+At line 1170362 ENDATA
+Problem buildingenergy has 277594 rows, 154978 columns and 788969 elements
+Coin0008I buildingenergy read with 0 errors
+Option for timeMode changed from cpu to elapsed
+seconds was changed from 1e+100 to 3600
+Continuous objective value is 33246.2 - 182.95 seconds
+Cgl0003I 0 fixed, 26287 tightened bounds, 0 strengthened rows, 0 substitutions
+Cgl0004I processed model has 273889 rows, 151273 columns (26287 integer (0 of which binary)) and 833364 elements
+Cbc0031I 8369 added rows had average density of 144.22225
+Cbc0013I At root node, 8369 cuts changed objective from 33246.215 to 33283.842 in 10 passes
+Cbc0014I Cut generator 0 (Probing) - 0 row cuts average 0.0 elements, 0 column cuts (3313 active)  in 0.695 seconds - new frequency is -100
+Cbc0014I Cut generator 1 (Gomory) - 14890 row cuts average 327.3 elements, 0 column cuts (0 active)  in 116.027 seconds - new frequency is 1
+Cbc0014I Cut generator 2 (Knapsack) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.556 seconds - new frequency is -100
+Cbc0014I Cut generator 3 (Clique) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.008 seconds - new frequency is -100
+Cbc0014I Cut generator 4 (MixedIntegerRounding2) - 19670 row cuts average 18.0 elements, 0 column cuts (0 active)  in 2.624 seconds - new frequency is 1
+Cbc0014I Cut generator 5 (FlowCover) - 0 row cuts average 0.0 elements, 0 column cuts (0 active)  in 0.816 seconds - new frequency is -100
+Cbc0014I Cut generator 6 (TwoMirCuts) - 21502 row cuts average 198.6 elements, 0 column cuts (0 active)  in 114.180 seconds - new frequency is -100
+Cbc0010I After 0 nodes, 1 on tree, 1e+50 best solution, best possible 33283.842 (949.55 seconds)
+Cbc0010I After 100 nodes, 78 on tree, 1e+50 best solution, best possible 33283.842 (2749.78 seconds)
+Cbc0010I After 200 nodes, 172 on tree, 1e+50 best solution, best possible 33283.842 (3470.72 seconds)
+Cbc0020I Exiting on maximum time
+Cbc0005I Partial search - best objective 1e+50 (best possible 33283.842), took 275359 iterations and 218 nodes (3601.24 seconds)
+Cbc0032I Strong branching done 4846 times (251139 iterations), fathomed 0 nodes and fixed 0 variables
+Cbc0035I Maximum depth 178, 0 variables fixed on reduced cost
+Cuts at root node changed objective from 33246.2 to 33283.8
+Probing was tried 10 times and created 0 cuts of which 3313 were active after adding rounds of cuts (0.695 seconds)
+Gomory was tried 69 times and created 14947 cuts of which 0 were active after adding rounds of cuts (460.898 seconds)
+Knapsack was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.556 seconds)
+Clique was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.008 seconds)
+MixedIntegerRounding2 was tried 69 times and created 21189 cuts of which 0 were active after adding rounds of cuts (10.000 seconds)
+FlowCover was tried 10 times and created 0 cuts of which 0 were active after adding rounds of cuts (0.816 seconds)
+TwoMirCuts was tried 10 times and created 21502 cuts of which 0 were active after adding rounds of cuts (114.180 seconds)
+ZeroHalf was tried 1 times and created 0 cuts of which 0 were active after adding rounds of cuts (1.804 seconds)
+
+Result - Stopped on time limit
+
+No feasible solution found
+Lower bound:                    33283.842
+Enumerated nodes:               218
+Total iterations:               275359
+Time (CPU seconds):             3519.12
+Time (Wallclock seconds):       3601.71
+
+Total time (CPU seconds):       3519.39   (Wallclock seconds):       3602.04
+

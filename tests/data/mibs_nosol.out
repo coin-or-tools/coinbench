@@ -1,0 +1,94 @@
+
+========================================================
+========================================================
+Welcome to MibS (Mixed Integer Bilevel Solver)
+Copyright (C) 2007-2023 Lehigh University, Scott DeNegre, Ted Ralphs
+and Sahar Tahernejad.
+All Rights Reserved.
+This software is licensed under the Eclipse Public License. Please see
+accompanying file for terms.
+Version: 1.2
+Build Date: Dec 21 2026
+==  Alps Version: 1.5
+==  Bcps Version: 0.94
+==  Blis Version: 0.94
+========================================================
+========================================================
+
+Alps0030I Data file: /home/user/DataSets/MIBLPLib/iblpFis/mitre-0.100000.mps
+Coin0001I At line 2 NAME          ./miplib3/mitre
+Coin0001I At line 3 ROWS
+Coin0001I At line 2442 COLUMNS
+Coin0001I At line 62197 RHS
+Coin0001I At line 64635 BOUNDS
+Coin0001I At line 75360 ENDATA
+Coin0002I Problem ./miplib3/mitre has 2437 rows, 10724 columns and 50428 elements
+Auxiliary file: /home/user/DataSets/MIBLPLib/iblpFis/mitre-0.100000.aux
+Number of LL Variables:   1072
+
+Generic MILP cuts will be generated.
+=======================================
+Problem structure            
+=======================================
+
+Number of UL Variables (total): 9652
+Number of UL Variables (integer): 9652
+Number of LL Variables (total): 1072
+Number of LL Variables (integer): 1072
+Number of UL Rows: 0
+Number of LL Rows: 2437
+This instance is a pure integer problem.
+All upper level variables are binary.
+All lower level variables are binary.
+Degree of objective alignment: -1
+
+=======================================
+Parameter Settings                     
+=======================================
+
+Branching strategy is to branch only on variable with fractional values.
+Generic MILP cuts will be generated.
+Benders binary cut generator is on.
+Generalized no-good cut generator is on.
+Second level problem will be solved when linking variables are fixed
+  or first and second level variables are integer.
+Upper bounding problem will be solved when linking variables are fixed.
+Linking solution pool will be used.
+Improving direction pool will not be used.
+
+Blis0043I Objective coefficients are multiples of 15
+Alps0250I Starting search ...
+
+Nodes Done   Upper Bound   Lower Bound      Gap   Time Nodes Left
+         0                      115114               3          1
+       100                      115117               6          1
+       200                      115117               8          7
+       200                      115117               8          7
+       300                      115117              10          5
+       300                      115117              10          5
+       400                      115117              12          5
+       500                      115117              14          3
+    ...
+      1800                      115124              52        111
+      1900                      115127              54        113
+      1900                      115127              54        113
+
+Alps0230I Reached time limit. 1968 nodes processed, 113 nodes left
+Alps0262I No solution found
+Alps0265I Number of nodes fully processed:          1968
+Alps0266I Number of nodes partially processed:      112
+Alps0267I Number of nodes branched:                 1040
+Alps0268I Number of nodes pruned before processing: 0
+Alps0270I Number of nodes left:                     113
+Alps0272I Tree depth: 449
+Alps0274I Search CPU time: 56.02 seconds
+Alps0278I Search wall-clock time: 60.02 seconds
+Blis0040I Checking feasibility took 10.3952 seconds
+Blis0053I Called MIBS cut generator 1152 times, generated 0 cuts, CPU time 0.0117 seconds, current strategy 3
+Blis0053I Called Clique cut generator 1 times, generated 0 cuts, CPU time 0.0041 seconds, current strategy 1
+Blis0053I Called Flow Cover cut generator 20 times, generated 0 cuts, CPU time 0.0198 seconds, current strategy 2
+Blis0053I Called Knapsack cut generator 1 times, generated 93 cuts, CPU time 0.0111 seconds, current strategy 1
+Blis0053I Called Gomory cut generator 1 times, generated 420 cuts, CPU time 0.1342 seconds, current strategy 1
+Blis0057I Relative optimality gap is infinity because no solution was found
+
+ALPS did not find a solution.

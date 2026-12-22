@@ -1,0 +1,101 @@
+
+========================================================
+========================================================
+Welcome to MibS (Mixed Integer Bilevel Solver)
+Copyright (C) 2007-2023 Lehigh University, Scott DeNegre, Ted Ralphs
+and Sahar Tahernejad.
+All Rights Reserved.
+This software is licensed under the Eclipse Public License. Please see
+accompanying file for terms.
+Version: 1.2
+Build Date: Dec 21 2026
+==  Alps Version: 1.5
+==  Bcps Version: 0.94
+==  Blis Version: 0.94
+========================================================
+========================================================
+
+Alps0030I Data file: /home/user/DataSets/BOBILIB/general-bilevel/purely-integer/SMALL/knapsack.mps
+Coin0001I At line 1 NAME          knapsack.mps
+Coin0001I At line 2 ROWS
+Coin0001I At line 13 COLUMNS
+Coin0001I At line 51 RHS
+Coin0001I At line 61 ENDATA
+Coin0002I Problem knapsack.mps has 9 rows, 14 columns and 28 elements
+Auxiliary file: /home/user/DataSets/BOBILIB/general-bilevel/purely-integer/SMALL/knapsack.aux
+Number of LL Variables:   7
+
+Generic MILP cuts will be generated.
+Local Search Depth Lb: -1
+Local Search Depth Ub: -1
+=======================================
+Problem structure            
+=======================================
+
+Number of UL Variables (total): 7
+Number of UL Variables (integer): 7
+Number of LL Variables (total): 7
+Number of LL Variables (integer): 7
+Number of UL Rows: 1
+Number of LL Rows: 8
+This instance is a pure integer problem.
+All upper level variables are binary.
+All lower level variables are binary.
+Coefficient matrix of lower level variables in upper level problem is non-negative.
+Coefficient matrix of upper level variables in upper level problem is non-negative.
+Coefficient matrix of lower level variables in upper level problem is non-positive.
+Coefficient matrix of upper level variables in lower level problem is non-positive.
+Coefficient matrix of lower level variables in upper level problem is non-positive.
+All rows at the upper level have non-positive coefficients
+All rows at the lower level have non-positive coefficients
+Degree of objective alignment: -nan
+
+=======================================
+Parameter Settings                     
+=======================================
+
+Branching strategy is to branch only on variable with fractional values.
+Generic MILP cuts will be generated.
+Improving direction intersection cut generator is on.
+IDICs will be used to separate all solutions.
+Improving direction Local Search is on.
+Improving Direction Oracle will be used.
+Second level problem will be solved when linking variables are fixed
+  or first and second level variables are integer.
+Upper bounding problem will be solved when linking variables are fixed.
+Linking solution pool will be used.
+Improving direction pool will not be used.
+
+Blis0043I Objective coefficients are multiples of 1
+Alps0250I Starting search ...
+
+Nodes Done   Upper Bound   Lower Bound      Gap   Time Nodes Left
+         0                           0               0          1
+
+Alps0202I Problem is infeasible. 5 nodes processed, 0 nodes left
+Alps0262I No solution found
+Alps0264I Number of nodes processed:                5
+Alps0267I Number of nodes branched:                 2
+Alps0268I Number of nodes pruned before processing: 0
+Alps0270I Number of nodes left:                     0
+Alps0272I Tree depth: 2
+Alps0274I Search CPU time: 0.01 seconds
+Alps0278I Search wall-clock time: 0.02 seconds
+Blis0040I Checking feasibility took 0.0002 seconds
+Blis0053I Called MIBS cut generator 15 times, generated 14 cuts, CPU time 0.0094 seconds, current strategy 3
+Blis0053I Called Clique cut generator 2 times, generated 0 cuts, CPU time 0.0000 seconds, current strategy 1
+Blis0053I Called Flow Cover cut generator 15 times, generated 0 cuts, CPU time 0.0001 seconds, current strategy 2
+Blis0053I Called Knapsack cut generator 2 times, generated 0 cuts, CPU time 0.0000 seconds, current strategy 1
+Blis0053I Called Gomory cut generator 2 times, generated 0 cuts, CPU time 0.0001 seconds, current strategy 1
+Blis0058I Relative optimality gap is 0.00%
+
+ALPS did not find a solution.
+================================================
+Improving direction integer calls 9 successful out of 9
+Improving direction fractional calls 5 successful out of 6
+Improving direction Local Search 10 successful out of 15
+Improving direction MILP 5 successful out of 5
+Local Search CPU time spent: 0.000171661
+MILP CPU time spent: 0.00842142
+Interesection found 14 times out of 15
+================================================

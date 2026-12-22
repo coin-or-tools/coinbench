@@ -1,0 +1,86 @@
+CBC devel — COIN-OR Branch and Cut
+  args: /home/user/DataSets/miplib2017/neos-827175.mps.gz -timeMode elapsed -sec 3600 -solve
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: neos-827175
+  |Rows| = 14187   |Cols| = 32504   |NZ| = 110790
+  Variables: 21350 binary, 0 integer, 11154 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [    1, 1000]   κ ≈  1000
+    Cost    ∈ [1e-05,    1]   κ ≈ 1e+05
+    Bounds  ∈ [    1,    1]   κ ≈     1
+    RHS     ∈ [    1,  110]   κ ≈   110
+
+✔ Problem loaded — 14187 rows, 32504 cols, 110790 NZ, 21350 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 3600
+
+▶ Root LP relaxation
+
+  Bound tightening: 11352 bounds tightened (0 fixed) in 0.005 s.
+  Clique strengthening: no changes (0.04s)
+  Coefficient strengthening: 1830 coefficients on 1830 rows (0.00s)
+  Coefficient strengthening: clique cover tightened 1830 rows (total slack reduction 9150, 0.00s)
+  Row reductions: no changes (0.00s)
+  LP auto: recommended primal_sprint
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Primal          0    0.000000e+00   0.0000e+00   1.2810e+14    0.079
+  Primal       7098    1.120015e+02   0.0000e+00   0.0000e+00    0.560
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 198/21350 (0.9%)   Obj: 112.002   Iters: 7098   Time: 0.560s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1       0         0          122      0   0.885
+
+  Processed model: 13917 rows, 31598 cols, 100528 NZ
+                   31598 integer (31598 binary)
+                   10248 continuous variable(s) made integer
+
+  SOS2: 28 sets found (3416 members) — not used (0 overlaps, 21350 integer vars; too much overlap)
+  Conflict graph: built in 0.05s, density 0.018%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 0.498s
+
+▶ Root node heuristics
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  FeasibilityJump          no solution                    0.000
+
+▶ Feasibility pump (198 fractional, suminf 62.75)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1            0       0.0000 converging                        3.48
+
+✔ Feasibility pump — best 112.002 in 2.65s (1 round, 1 pass)
+
+✔ Root node heuristics — best 112.002 in 2.66s
+
+✔ Optimal — Obj: 112.0015   Bound: 112.0015   Gap: 0.00%   Nodes: 0   Iters: 0   Time: 3.82s
+  Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 0   Fathoming: 0 times, 0 nodes, 0 iters
+
+▶ Postprocessing ... ✔ done in 0.0281s
+
+Result - Optimal solution found (within gap tolerance)
+Objective value:                112.00152
+Lower bound:                    112.002
+Gap:                            0
+Enumerated nodes:               0
+Total iterations:               0
+Total time (CPU seconds):       3.75818
+Total time (Wallclock seconds): 3.8974

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coinbench"
+version = "0.1.0"
+description = "Run and analyse computational experiments with COIN-OR solvers (Cbc, SYMPHONY, MibS)"
+readme = "README.md"
+license = {text = "EPL-2.0"}
+authors = [{name = "Ted Ralphs"}]
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+coinbench = "coinbench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+coinbench = ["batch.sh"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

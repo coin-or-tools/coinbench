@@ -1,0 +1,90 @@
+CBC devel — COIN-OR Branch and Cut
+  args: /home/user/DataSets/miplib2017/ns1116954.mps.gz -timeMode elapsed -sec 3600 -solve
+  default strategy 1
+
+▶ Problem loading
+
+  Problem: ns1116954
+  |Rows| = 131991   |Cols| = 12648   |NZ| = 410582
+  Variables: 7482 binary, 0 integer, 5166 continuous
+
+  Coefficient ranges:
+    Matrix  ∈ [1, 10]   κ ≈ 10
+    Cost    ∈ [-,  -]   κ ≈  -
+    Bounds  ∈ [1,  1]   κ ≈  1
+    RHS     ∈ [1, 10]   κ ≈ 10
+
+✔ Problem loaded — 131991 rows, 12648 cols, 410582 NZ, 7482 integer
+
+▶ Non-default parameters
+
+  seconds  1e+08 → 3600
+
+▶ Root LP relaxation
+
+  Bound tightening: 0 bounds tightened (0 fixed) in 0.004 s.
+  Clique strengthening: 3656 extended, 6986 dominated (0.08s)
+  Coefficient strengthening: no changes (0.02s)
+  Row reductions: no changes (0.01s)
+  LP auto: recommended primal_sprint
+
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Phase        Iter       Objective   Primal inf     Dual inf     Time
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+  Primal          0    0.000000e+00   0.0000e+00   6.1424e+03    0.258
+  Primal       4794   -4.874963e+00   0.0000e+00   2.1681e+04     5.26
+  LP           5291    0.000000e+00   0.0000e+00   0.0000e+00     5.95
+  ──────── ──────── ─────────────── ──────────── ──────────── ────────
+
+✔ LP Optimal — Frac: 616/7482 (8.2%)   Obj: 0   Iters: 5291   Time: 5.95s
+
+▶ Preprocessing
+
+   Pass   Fixed Tightened Strengthened  Subst Time(s)
+  ───── ─────── ───────── ──────────── ────── ───────
+      1       0         0       118433      0    12.2
+      2       0         0       103431      0    19.0
+      3       0         0        91577      0    24.4
+      4       0         0        87072      0    29.2
+      5       0         0        80030      0    33.6
+      6       0         0        74942      0    37.9
+      7       0         0        45048      0    42.0
+      8       0         0        38050      0    46.1
+      9       0         0        37385      0    50.7
+
+  Processed model: 128541 rows, 11928 cols, 1107610 NZ
+                   7482 integer (7482 binary)
+
+  SOS2: 54 sets found (1787 members) — not used (438 overlaps, 7482 integer vars; too much overlap)
+  Conflict graph: built in 0.07s, density 0.075%
+  Clique strengthening: extended 0, dominated 0
+
+✔ Preprocessing complete — Time: 45.2s
+
+▶ Root node heuristics
+
+  Heuristic                Status              BestSol  Time(s)
+  ──────────────────────── ──────────── ────────────── ────────
+  FeasibilityJump          no solution                    0.000
+
+▶ Feasibility pump (648 fractional, suminf 141.2)
+
+  Round   Pass   Fractional       Suminf Status                BestSol  Time(s)
+  ───── ────── ──────────── ──────────── ────────────── ────────────── ────────
+      1      1          162      44.9021 converging                        2233
+
+✔ Feasibility pump — no solution in 3549s (1 round, 1 pass)
+
+✔ Root node heuristics — no solution in 3549s
+
+✔ Stopped (time limit) — No integer solution   Bound: 0   Nodes: 0   Iters: 0   Time: 3600s
+  Strong branching: 0 calls, 0 iters, 0 nodes fathomed, 0 vars fixed
+  Max depth: 0   Vars fixed on cost: 0   Fathoming: 0 times, 0 nodes, 0 iters
+
+Result - Stopped on time limit
+No feasible solution found
+Lower bound:                    0
+Enumerated nodes:               0
+Total iterations:               0
+Total time (CPU seconds):       3595.6
+Total time (Wallclock seconds): 3600.25
